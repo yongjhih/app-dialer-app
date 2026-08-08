@@ -35,6 +35,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.kotlin.logging)
+    implementation("com.github.RePropertyX.RePropertyX:repropertyx-android:1.0.0")
+    implementation("com.github.RePropertyX.RePropertyX:repropertyx:1.0.0")
 }
 
 publishing {

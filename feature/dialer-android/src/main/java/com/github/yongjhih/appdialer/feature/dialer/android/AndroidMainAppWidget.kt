@@ -40,7 +40,7 @@ fun AndroidMainAppWidget(
         }
         view.setBackgroundColor(AndroidColor.TRANSPARENT)
         view.background = null
-        onApplyTransparentWindow(manager.getBackgroundDimAmount())
+        onApplyTransparentWindow(manager.backgroundDimAmount)
         Logger.d("AppDialerTime") { "AndroidMainAppWidget SideEffect executed" }
     }
 

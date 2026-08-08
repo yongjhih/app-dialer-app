@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://jitpack.io/#yongjhih/app-dialer-app"><img src="https://jitpack.io/v/yongjhih/app-dialer-app.svg" alt="JitPack"></a>
+  <a href="https://github.com/RePropertyX/RePropertyX"><img src="https://img.shields.io/badge/RePropertyX-1.0.0-7F52FF.svg?logo=kotlin&logoColor=white" alt="RePropertyX"></a>
   <a href="https://developer.android.com/about/versions/android-5.0"><img src="https://img.shields.io/badge/Min%20SDK-API%2021%20%28Android%205.0%29-brightgreen.svg" alt="Min SDK"></a>
   <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Language-Kotlin-blue.svg" alt="Language"></a>
   <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/UI-Jetpack%20Compose%20%2F%20Material%203-blueviolet.svg" alt="UI Framework"></a>
@@ -82,7 +83,7 @@ Customize where each element is rendered on your keypad buttons:
 - **Transliteration**: `android.icu.text.Transliterator` (API 29+ System Framework)
 - **Compatibility**: Android API 21+ (Android 5.0 Lollipop to Android 16)
 - **Concurrency & State**: Kotlin Coroutines, StateFlow, Compose `mutableStateOf`
-- **Data Storage**: SharedPreferences (`RecentAppsManager`)
+- **Data Storage**: SharedPreferences with [RePropertyX](https://github.com/RePropertyX/RePropertyX) property delegates (`byString()`, `byBoolean()`, `byFloat()`, `orElse { ... }`, `map(...)`)
 
 ---
 

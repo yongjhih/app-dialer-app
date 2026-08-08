@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://jitpack.io/#yongjhih/app-dialer-app"><img src="https://jitpack.io/v/yongjhih/app-dialer-app.svg" alt="JitPack"></a>
+  <a href="https://github.com/RePropertyX/RePropertyX"><img src="https://img.shields.io/badge/RePropertyX-1.0.0-7F52FF.svg?logo=kotlin&logoColor=white" alt="RePropertyX"></a>
   <a href="https://developer.android.com/about/versions/android-5.0"><img src="https://img.shields.io/badge/Min%20SDK-API%2021%20%28Android%205.0%29-brightgreen.svg" alt="Min SDK"></a>
   <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Language-Kotlin-blue.svg" alt="Language"></a>
   <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/UI-Jetpack%20Compose%20%2F%20Material%203-blueviolet.svg" alt="UI Framework"></a>
@@ -80,7 +81,7 @@
 - **音譯引擎**：`android.icu.text.Transliterator`（Android API 29 以上原生框架支援）
 - **相容性**：Android API 21 以上（Android 5.0 至 Android 16）
 - **非同步與狀態管理**：Kotlin Coroutines、StateFlow、Compose `mutableStateOf`
-- **資料儲存**：SharedPreferences（`RecentAppsManager`）
+- **資料儲存**：SharedPreferences 搭配 [RePropertyX](https://github.com/RePropertyX/RePropertyX) 屬性委派 (`byString()`, `byBoolean()`, `byFloat()`, `orElse { ... }`, `map(...)`)
 
 ---
 

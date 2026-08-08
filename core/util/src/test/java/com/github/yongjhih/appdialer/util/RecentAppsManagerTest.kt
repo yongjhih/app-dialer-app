@@ -18,32 +18,32 @@ class RecentAppsManagerTest {
         assertEquals(listOf("com.example.app2", "com.example.app1"), manager.getRecentApps())
 
         // Test preference toggles
-        assertTrue(manager.isFuzzySearchEnabled())
-        manager.setFuzzySearchEnabled(false)
-        assertFalse(manager.isFuzzySearchEnabled())
+        assertTrue(manager.isFuzzySearchEnabled)
+        manager.isFuzzySearchEnabled = false
+        assertFalse(manager.isFuzzySearchEnabled)
 
-        assertFalse(manager.isZhuyinModeEnabled())
-        manager.setZhuyinModeEnabled(true)
-        assertTrue(manager.isZhuyinModeEnabled())
+        assertFalse(manager.isZhuyinModeEnabled)
+        manager.isZhuyinModeEnabled = true
+        assertTrue(manager.isZhuyinModeEnabled)
 
         // Test position configuration
-        manager.setLettersPosition(KeyLabelPosition.TOP_LEFT)
-        assertEquals(KeyLabelPosition.TOP_LEFT, manager.getLettersPosition())
+        manager.lettersPosition = KeyLabelPosition.TOP_LEFT
+        assertEquals(KeyLabelPosition.TOP_LEFT, manager.lettersPosition)
 
         // Test haptic feedback and background dim amount
-        assertTrue(manager.isHapticFeedbackEnabled())
-        manager.setHapticFeedbackEnabled(false)
-        assertFalse(manager.isHapticFeedbackEnabled())
+        assertTrue(manager.isHapticFeedbackEnabled)
+        manager.isHapticFeedbackEnabled = false
+        assertFalse(manager.isHapticFeedbackEnabled)
 
-        assertEquals(0.0f, manager.getBackgroundDimAmount())
-        manager.setBackgroundDimAmount(0.6f)
-        assertEquals(0.6f, manager.getBackgroundDimAmount())
-        manager.setBackgroundDimAmount(0.0f)
-        assertEquals(0.0f, manager.getBackgroundDimAmount())
+        assertEquals(0.0f, manager.backgroundDimAmount)
+        manager.backgroundDimAmount = 0.6f
+        assertEquals(0.6f, manager.backgroundDimAmount)
+        manager.backgroundDimAmount = 0.0f
+        assertEquals(0.0f, manager.backgroundDimAmount)
 
         // Test backspace single tap clear all
-        assertFalse(manager.isBackspaceSingleTapClearAllEnabled())
-        manager.setBackspaceSingleTapClearAllEnabled(true)
-        assertTrue(manager.isBackspaceSingleTapClearAllEnabled())
+        assertFalse(manager.isBackspaceSingleTapClearAllEnabled)
+        manager.isBackspaceSingleTapClearAllEnabled = true
+        assertTrue(manager.isBackspaceSingleTapClearAllEnabled)
     }
 }

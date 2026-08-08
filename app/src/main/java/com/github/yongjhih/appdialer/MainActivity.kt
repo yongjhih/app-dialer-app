@@ -112,7 +112,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun applyTransparentWindow(dim: Float? = null) {
-        val targetDim = dim ?: runCatching { recentAppsManager.getBackgroundDimAmount() }.getOrDefault(AppDefaults.BACKGROUND_DIM_AMOUNT)
+        val targetDim = dim ?: runCatching { recentAppsManager.backgroundDimAmount }.getOrDefault(AppDefaults.BACKGROUND_DIM_AMOUNT)
         window.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             setFlags(

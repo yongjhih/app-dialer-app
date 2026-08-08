@@ -11,38 +11,19 @@ interface RecentAppsManager {
     fun addRecentApp(packageName: String)
     fun getRecentApps(): List<String>
 
-    fun isFuzzySearchEnabled(): Boolean
-    fun setFuzzySearchEnabled(enabled: Boolean)
+    var isFuzzySearchEnabled: Boolean
+    var isZhuyinModeEnabled: Boolean
+    var isDisablePinyinOnZhuyinEnabled: Boolean
+    var settingsTriggerKey: String
 
-    fun isZhuyinModeEnabled(): Boolean
-    fun setZhuyinModeEnabled(enabled: Boolean)
+    var lettersPosition: KeyLabelPosition
+    var numberPosition: KeyLabelPosition
+    var zhuyinPosition: KeyLabelPosition
+    var functionPosition: KeyLabelPosition
 
-    fun isDisablePinyinOnZhuyinEnabled(): Boolean
-    fun setDisablePinyinOnZhuyinEnabled(enabled: Boolean)
-
-    fun getSettingsTriggerKey(): String
-    fun setSettingsTriggerKey(key: String)
-
-    fun getLettersPosition(): KeyLabelPosition
-    fun setLettersPosition(pos: KeyLabelPosition)
-
-    fun getNumberPosition(): KeyLabelPosition
-    fun setNumberPosition(pos: KeyLabelPosition)
-
-    fun getZhuyinPosition(): KeyLabelPosition
-    fun setZhuyinPosition(pos: KeyLabelPosition)
-
-    fun getFunctionPosition(): KeyLabelPosition
-    fun setFunctionPosition(pos: KeyLabelPosition)
-
-    fun isHapticFeedbackEnabled(): Boolean
-    fun setHapticFeedbackEnabled(enabled: Boolean)
-
-    fun getBackgroundDimAmount(): Float
-    fun setBackgroundDimAmount(amount: Float)
-
-    fun isBackspaceSingleTapClearAllEnabled(): Boolean
-    fun setBackspaceSingleTapClearAllEnabled(enabled: Boolean)
+    var isHapticFeedbackEnabled: Boolean
+    var backgroundDimAmount: Float
+    var isBackspaceSingleTapClearAllEnabled: Boolean
 }
 
 /**
@@ -50,19 +31,20 @@ interface RecentAppsManager {
  */
 open class InMemoryRecentAppsManager : RecentAppsManager {
     private val recentApps = mutableListOf<String>()
-    private var fuzzySearchEnabled: Boolean = true
-    private var zhuyinModeEnabled: Boolean = false
-    private var disablePinyinOnZhuyinEnabled: Boolean = false
-    private var settingsTriggerKey: String = AppDefaults.SETTINGS_TRIGGER_KEY
 
-    private var lettersPos: KeyLabelPosition = DefaultKeyLayout.letters
-    private var numberPos: KeyLabelPosition = DefaultKeyLayout.number
-    private var zhuyinPos: KeyLabelPosition = DefaultKeyLayout.zhuyin
-    private var functionPos: KeyLabelPosition = DefaultKeyLayout.function
+    override var isFuzzySearchEnabled: Boolean = true
+    override var isZhuyinModeEnabled: Boolean = false
+    override var isDisablePinyinOnZhuyinEnabled: Boolean = false
+    override var settingsTriggerKey: String = AppDefaults.SETTINGS_TRIGGER_KEY
 
-    private var hapticFeedbackEnabled: Boolean = true
-    private var bgDimAmount: Float = AppDefaults.BACKGROUND_DIM_AMOUNT
-    private var backspaceSingleTapClearAllEnabled: Boolean = false
+    override var lettersPosition: KeyLabelPosition = DefaultKeyLayout.letters
+    override var numberPosition: KeyLabelPosition = DefaultKeyLayout.number
+    override var zhuyinPosition: KeyLabelPosition = DefaultKeyLayout.zhuyin
+    override var functionPosition: KeyLabelPosition = DefaultKeyLayout.function
+
+    override var isHapticFeedbackEnabled: Boolean = true
+    override var backgroundDimAmount: Float = AppDefaults.BACKGROUND_DIM_AMOUNT
+    override var isBackspaceSingleTapClearAllEnabled: Boolean = false
 
     override fun addRecentApp(packageName: String) {
         recentApps.remove(packageName)
@@ -73,37 +55,4 @@ open class InMemoryRecentAppsManager : RecentAppsManager {
     }
 
     override fun getRecentApps(): List<String> = recentApps.toList()
-
-    override fun isFuzzySearchEnabled(): Boolean = fuzzySearchEnabled
-    override fun setFuzzySearchEnabled(enabled: Boolean) { fuzzySearchEnabled = enabled }
-
-    override fun isZhuyinModeEnabled(): Boolean = zhuyinModeEnabled
-    override fun setZhuyinModeEnabled(enabled: Boolean) { zhuyinModeEnabled = enabled }
-
-    override fun isDisablePinyinOnZhuyinEnabled(): Boolean = disablePinyinOnZhuyinEnabled
-    override fun setDisablePinyinOnZhuyinEnabled(enabled: Boolean) { disablePinyinOnZhuyinEnabled = enabled }
-
-    override fun getSettingsTriggerKey(): String = settingsTriggerKey
-    override fun setSettingsTriggerKey(key: String) { settingsTriggerKey = key }
-
-    override fun getLettersPosition(): KeyLabelPosition = lettersPos
-    override fun setLettersPosition(pos: KeyLabelPosition) { lettersPos = pos }
-
-    override fun getNumberPosition(): KeyLabelPosition = numberPos
-    override fun setNumberPosition(pos: KeyLabelPosition) { numberPos = pos }
-
-    override fun getZhuyinPosition(): KeyLabelPosition = zhuyinPos
-    override fun setZhuyinPosition(pos: KeyLabelPosition) { zhuyinPos = pos }
-
-    override fun getFunctionPosition(): KeyLabelPosition = functionPos
-    override fun setFunctionPosition(pos: KeyLabelPosition) { functionPos = pos }
-
-    override fun isHapticFeedbackEnabled(): Boolean = hapticFeedbackEnabled
-    override fun setHapticFeedbackEnabled(enabled: Boolean) { hapticFeedbackEnabled = enabled }
-
-    override fun getBackgroundDimAmount(): Float = bgDimAmount
-    override fun setBackgroundDimAmount(amount: Float) { bgDimAmount = amount }
-
-    override fun isBackspaceSingleTapClearAllEnabled(): Boolean = backspaceSingleTapClearAllEnabled
-    override fun setBackspaceSingleTapClearAllEnabled(enabled: Boolean) { backspaceSingleTapClearAllEnabled = enabled }
 }

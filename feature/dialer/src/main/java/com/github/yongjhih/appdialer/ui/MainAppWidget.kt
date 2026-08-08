@@ -51,18 +51,18 @@ fun MainAppWidget(
 
     var searchQuery by remember { mutableStateOf("") }
 
-    var settingsTriggerKey by remember { mutableStateOf(recentAppsManager.getSettingsTriggerKey()) }
-    var isZhuyinEnabled by remember { mutableStateOf(recentAppsManager.isZhuyinModeEnabled()) }
-    var isDisablePinyinOnZhuyinEnabledState by remember { mutableStateOf(recentAppsManager.isDisablePinyinOnZhuyinEnabled()) }
+    var settingsTriggerKey by remember { mutableStateOf(recentAppsManager.settingsTriggerKey) }
+    var isZhuyinEnabled by remember { mutableStateOf(recentAppsManager.isZhuyinModeEnabled) }
+    var isDisablePinyinOnZhuyinEnabledState by remember { mutableStateOf(recentAppsManager.isDisablePinyinOnZhuyinEnabled) }
 
-    var isHapticFeedbackEnabled by remember { mutableStateOf(recentAppsManager.isHapticFeedbackEnabled()) }
-    var bgDimAmount by remember { mutableStateOf(recentAppsManager.getBackgroundDimAmount()) }
-    var isBackspaceSingleTapClearAllEnabled by remember { mutableStateOf(recentAppsManager.isBackspaceSingleTapClearAllEnabled()) }
+    var isHapticFeedbackEnabled by remember { mutableStateOf(recentAppsManager.isHapticFeedbackEnabled) }
+    var bgDimAmount by remember { mutableStateOf(recentAppsManager.backgroundDimAmount) }
+    var isBackspaceSingleTapClearAllEnabled by remember { mutableStateOf(recentAppsManager.isBackspaceSingleTapClearAllEnabled) }
 
-    var lettersPos by remember { mutableStateOf(recentAppsManager.getLettersPosition()) }
-    var numberPos by remember { mutableStateOf(recentAppsManager.getNumberPosition()) }
-    var zhuyinPos by remember { mutableStateOf(recentAppsManager.getZhuyinPosition()) }
-    var functionPos by remember { mutableStateOf(recentAppsManager.getFunctionPosition()) }
+    var lettersPos by remember { mutableStateOf(recentAppsManager.lettersPosition) }
+    var numberPos by remember { mutableStateOf(recentAppsManager.numberPosition) }
+    var zhuyinPos by remember { mutableStateOf(recentAppsManager.zhuyinPosition) }
+    var functionPos by remember { mutableStateOf(recentAppsManager.functionPosition) }
 
     // Shared T9 trie: rebuilt when [allApps] changes; used to prune search candidates.
     val trieCache = remember { T9TrieCache() }
@@ -75,7 +75,7 @@ fun MainAppWidget(
     val initialFilteredApps = remember(initialLoadedApps, isZhuyinEnabled, isDisablePinyinOnZhuyinEnabledState) {
         if (initialLoadedApps.isNotEmpty()) {
             val recents = recentAppsManager.getRecentApps()
-            val isFuzzy = recentAppsManager.isFuzzySearchEnabled()
+            val isFuzzy = recentAppsManager.isFuzzySearchEnabled
             // Empty query → recent-apps ordering (trie not needed yet)
             initialLoadedApps.filterAndScore(
                 query = searchQuery,
@@ -133,7 +133,7 @@ fun MainAppWidget(
 
         // Immediately compute and emit initial app list with 0ms delay if not already filtered
         val recentPackages = recentAppsManager.getRecentApps()
-        val isFuzzy = recentAppsManager.isFuzzySearchEnabled()
+        val isFuzzy = recentAppsManager.isFuzzySearchEnabled
         filteredApps = allApps.filterAndScore(
             query = searchQuery,
             recentPackageNames = recentPackages,
@@ -148,7 +148,7 @@ fun MainAppWidget(
             .flatMapLatest { query ->
                 flow {
                     val recents = recentAppsManager.getRecentApps()
-                    val fuzzy = recentAppsManager.isFuzzySearchEnabled()
+                    val fuzzy = recentAppsManager.isFuzzySearchEnabled
                     val result = allApps.filterAndScore(
                         query = query,
                         recentPackageNames = recents,
@@ -243,44 +243,44 @@ fun MainAppWidget(
                     functionPos = functionPos,
                     onSettingsTriggerKeyChange = { key ->
                         settingsTriggerKey = key
-                        recentAppsManager.setSettingsTriggerKey(key)
+                        recentAppsManager.settingsTriggerKey = key
                     },
                     onZhuyinModeToggle = { enabled ->
                         isZhuyinEnabled = enabled
-                        recentAppsManager.setZhuyinModeEnabled(enabled)
+                        recentAppsManager.isZhuyinModeEnabled = enabled
                     },
                     onDisablePinyinOnZhuyinToggle = { enabled ->
                         isDisablePinyinOnZhuyinEnabledState = enabled
-                        recentAppsManager.setDisablePinyinOnZhuyinEnabled(enabled)
+                        recentAppsManager.isDisablePinyinOnZhuyinEnabled = enabled
                     },
                     onHapticFeedbackToggle = { enabled ->
                         isHapticFeedbackEnabled = enabled
-                        recentAppsManager.setHapticFeedbackEnabled(enabled)
+                        recentAppsManager.isHapticFeedbackEnabled = enabled
                     },
                     onBgDimAmountChange = { dim ->
                         bgDimAmount = dim
-                        recentAppsManager.setBackgroundDimAmount(dim)
+                        recentAppsManager.backgroundDimAmount = dim
                         onApplyTransparentWindow(dim)
                     },
                     onBackspaceSingleTapClearAllToggle = { enabled ->
                         isBackspaceSingleTapClearAllEnabled = enabled
-                        recentAppsManager.setBackspaceSingleTapClearAllEnabled(enabled)
+                        recentAppsManager.isBackspaceSingleTapClearAllEnabled = enabled
                     },
                     onLettersPosChange = { lPos ->
                         lettersPos = lPos
-                        recentAppsManager.setLettersPosition(lPos)
+                        recentAppsManager.lettersPosition = lPos
                     },
                     onNumberPosChange = { nPos ->
                         numberPos = nPos
-                        recentAppsManager.setNumberPosition(nPos)
+                        recentAppsManager.numberPosition = nPos
                     },
                     onZhuyinPosChange = { zPos ->
                         zhuyinPos = zPos
-                        recentAppsManager.setZhuyinPosition(zPos)
+                        recentAppsManager.zhuyinPosition = zPos
                     },
                     onFunctionPosChange = { fPos ->
                         functionPos = fPos
-                        recentAppsManager.setFunctionPosition(fPos)
+                        recentAppsManager.functionPosition = fPos
                     },
                     onNavigateBack = {
                         navController.popBackStack()
